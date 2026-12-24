@@ -1,0 +1,53 @@
+/* The front page of yoguild.com. */
+.logo{display:block;aspect-ratio:158/144;background:currentColor;-webkit-mask:url(/assets/yoguild-logo.svg) center/contain no-repeat;mask:url(/assets/yoguild-logo.svg) center/contain no-repeat}
+.brand .logo{width:42px}
+.nav{position:absolute;left:0;right:0;top:0}
+section{position:relative;isolation:isolate;overflow:hidden;padding:clamp(80px,11vw,160px) var(--pad)}
+section>.bg{position:absolute;inset:-7% 0;z-index:-2;background:var(--pic) center/cover}
+section::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(var(--dusk),.9),rgba(var(--dusk),.82) 52%,rgba(var(--dusk),.12) 80%)}
+.top{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:130px;padding-bottom:clamp(44px,8vh,88px)}
+.top::before{background:linear-gradient(rgba(var(--dusk),.95),rgba(var(--dusk),.8) 11%,rgba(var(--dusk),0) 32%),linear-gradient(0deg,rgba(var(--dusk),.92),rgba(var(--dusk),.88) 50%,rgba(var(--dusk),0) 84%)}
+.top h1{font-size:clamp(52px,9.2vw,146px);line-height:.92;letter-spacing:-.035em;max-width:9.6em}
+.top .row2{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:clamp(24px,3vw,40px)}
+.top .logo{flex:none;width:clamp(76px,11vw,168px)}
+.top p{font-size:clamp(20px,1.9vw,27px);line-height:1.4;max-width:25em}
+.hushi{display:grid;gap:44px}
+.hushi h2{font-size:clamp(76px,12vw,184px);line-height:.86;letter-spacing:-.045em}
+.hushi .txt p{margin-top:1.1em;font-size:clamp(20px,1.9vw,27px);line-height:1.4;max-width:20em}
+.hushi .btn{margin-top:30px}
+.hushi .txt .facts{margin-top:16px;font-size:17px;font-weight:600}
+.hushi .phone{width:min(100%,360px);margin:0 auto;border-radius:34px;padding:8px}
+.hushi .phone .hp{aspect-ratio:360/560;border-radius:27px}
+.hp-here{display:flex}.hp-here img+img{margin-left:calc(var(--u)*-10)}
+.write{display:grid;gap:44px}
+.write h2,.hello h2{font-size:clamp(46px,6.5vw,98px)}
+.write p{margin:1em 0 1.4em;font-size:clamp(19px,1.75vw,25px);line-height:1.42;max-width:21em}
+.write::before{background:rgba(var(--dusk),.7)}
+.txtlink{display:inline-flex;align-items:center;gap:12px;min-height:48px;font-weight:700;font-size:22px;text-decoration:underline;text-decoration-color:var(--clay);text-decoration-thickness:3px;text-underline-offset:7px}
+.txtlink svg{width:22px;height:22px;fill:currentColor}
+.txtlink:hover{text-decoration-color:currentColor}
+.fan{position:relative;aspect-ratio:1.5;width:min(100%,620px);justify-self:center}
+.fan img{position:absolute;width:35%;border-radius:3px 6px 6px 3px;box-shadow:0 30px 44px -20px rgba(8,5,12,.75);filter:saturate(.88)}
+.fan img:nth-child(1){left:0;top:17%;transform:rotate(-8deg)}
+.fan img:nth-child(3){left:65%;top:17%;transform:rotate(8deg)}
+.fan img:nth-child(2){left:32.5%;top:5%}
+.hello a{display:inline-flex;align-items:center;min-height:56px;margin-top:22px;font-weight:700;font-size:clamp(25px,3.4vw,46px);letter-spacing:-.015em;text-decoration-color:var(--clay);text-decoration-thickness:3px;text-underline-offset:8px}
+@media(max-width:799px){.hushi::before,.hello::before{background:rgba(var(--dusk),.8)}}
+@media(min-width:800px){
+  .hushi{grid-template-columns:1.25fr 1fr;align-items:center;gap:32px;min-height:100vh}
+  .hushi .phone{width:auto;height:min(80vh,780px);padding:9px;border-radius:52px}
+  .hushi .phone .hp{width:auto;height:100%;aspect-ratio:360/720;border-radius:44px}
+  .write{grid-template-columns:1fr 1fr;align-items:center;min-height:86vh}
+  .hello{min-height:64vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+}
+/* The pictures drift behind the words; the phone comes up with its section. */
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  section>.bg{animation:drift linear both;animation-timeline:view(block)}
+  @keyframes drift{from{transform:translateY(-5%)}to{transform:translateY(5%)}}
+  @media(min-width:800px){
+    .hushi .phone{animation:up linear both;animation-timeline:view(block);animation-range:entry 0% cover 45%}
+    @keyframes up{from{transform:translateY(180px) rotate(5deg)}}
+    .fan img{animation:deal linear both;animation-timeline:view(block);animation-range:entry 10% cover 45%}
+    @keyframes deal{from{transform:rotate(0);left:32.5%}}
+  }
+}}

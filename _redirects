@@ -1,4 +1,19 @@
-# Hushi's pages live at hushi.yoguild.com, the Creator studio at studio.yoguild.com.
+# The Hushi page is here at /hushi/, for everyone. Its other pages and the player app live at hushi.yoguild.com, where someone who has
+# played before goes straight to the app; the Creator studio is at studio.yoguild.com.
 /hushi/creators/online/* https://studio.yoguild.com/ 302
-/hushi https://hushi.yoguild.com/ 302
-/hushi/* https://hushi.yoguild.com/:splat 302
+/hushi/play https://hushi.yoguild.com/play 302
+/hushi/play/* https://hushi.yoguild.com/play 302
+/hushi/creators https://hushi.yoguild.com/creators/ 302
+/hushi/creators/* https://hushi.yoguild.com/creators/:splat 302
+/hushi/privacy https://hushi.yoguild.com/privacy/ 302
+/hushi/privacy/* https://hushi.yoguild.com/privacy/:splat 302
+/hushi/terms https://hushi.yoguild.com/terms/ 302
+/hushi/terms/* https://hushi.yoguild.com/terms/:splat 302
+/hushi/delete-account https://hushi.yoguild.com/delete-account/ 302
+/hushi/delete-account/* https://hushi.yoguild.com/delete-account/:splat 302
+# Older links into the app.
+/hushi/try https://hushi.yoguild.com/play 302
+/hushi/try/* https://hushi.yoguild.com/play 302
+/hushi/world-page/* https://hushi.yoguild.com/world-page/:splat 302
+/hushi/story/* https://hushi.yoguild.com/story/:splat 302
+/hushi/world/* https://hushi.yoguild.com/world/:splat 302

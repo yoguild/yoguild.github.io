@@ -1,0 +1,76 @@
+/* The front page of YO Guild and the Hushi page: type, buttons, the phone's body, the footer, and the places behind everything. */
+@font-face{font-family:Gabarito;src:url(/assets/fonts/gabarito-latin.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{
+  --ink:#241f2b;--paper:#f4ebdd;--clay:#d6a183;--dusk:27,23,33;
+  --ease:cubic-bezier(.2,0,0,1);
+  --pad:max(clamp(20px,6.9vw,100px),calc(50vw - 760px));
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#2b2631}
+body{margin:0;color:var(--paper);font:400 clamp(18px,1.45vw,21px)/1.5 Gabarito,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--clay);outline-offset:4px;border-radius:8px}
+.skip{position:absolute;left:12px;top:-80px;background:var(--paper);color:var(--ink);padding:12px 18px;border-radius:12px;z-index:20}
+.skip:focus{top:12px}
+
+.nav{display:flex;align-items:center;gap:8px clamp(18px,2.4vw,36px);padding:clamp(10px,2vw,26px) var(--pad);position:relative;z-index:4}
+.nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:18px}
+.nav a:not(.brand):hover,.foot a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.brand{gap:11px;margin-right:auto;font-size:23px!important;font-weight:800!important;letter-spacing:-.01em}
+.brand svg{height:32px;width:16px;fill:currentColor}
+@media(max-width:700px){.nav .wide{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 30px;border-radius:20px;background:var(--paper);color:var(--ink);font-weight:700;font-size:21px;line-height:1.1;text-decoration:none;transition:background-color .2s,transform .2s var(--ease)}
+.btn svg{width:22px;height:22px;fill:currentColor;transition:transform .2s var(--ease)}
+.btn:hover{background:#fffaf1}.btn:hover svg{transform:translateX(4px)}.btn:active{transform:scale(.98)}
+
+
+/* The phone's body. A .hp (kit) sits inside and fills it. */
+.phone{position:relative;border-radius:14%/6.6%;background:#14172f;padding:2.6%;box-shadow:0 50px 80px -34px rgba(12,9,16,.55),0 8px 22px -8px rgba(12,9,16,.35)}
+.phone .hp{width:100%}
+/* A readable crop of a real screenshot: --y top edge and --h height, in the screenshot's own pixels (540x1200). */
+.crop{overflow:hidden;border-radius:26px;aspect-ratio:540/var(--h);background:#14172f;box-shadow:0 30px 50px -30px rgba(12,9,16,.6)}
+.crop img{width:100%;height:auto;transform:translateY(calc(var(--y)/-1200*100%))}
+
+.foot{position:relative;background:var(--ink);color:var(--paper);padding:52px var(--pad) 48px;font-size:18px}
+.foot ul{display:flex;flex-wrap:wrap;gap:4px 34px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+.foot p{margin-top:22px;color:#c9bfb8;max-width:44em}
+
+@media(prefers-reduced-motion:reduce){.btn,.btn svg{transition:none}}
+
+/* The places. Each class carries its picture; wide screens get the wide one, phones a tall one. */
+.at-class{--pic:url(/assets/places/class.webp);--dusk:86,58,52}
+.at-floor{--pic:url(/assets/places/floor.webp);--dusk:88,62,52}
+.at-rooftop{--pic:url(/assets/places/rooftop.webp);--dusk:62,72,90}
+.at-music{--pic:url(/assets/places/music.webp);--dusk:66,60,54}
+.at-konbini{--pic:url(/assets/places/konbini.webp);--dusk:50,62,86}
+.at-shrine{--pic:url(/assets/places/shrine.webp);--dusk:72,50,68}
+.at-river{--pic:url(/assets/places/river.webp);--dusk:44,46,78}
+.at-classnight{--pic:url(/assets/places/classnight.webp);--dusk:42,54,76}
+.at-sanctuary{--pic:url(/assets/places/sanctuary.webp);--dusk:68,60,104}
+.at-ballroom{--pic:url(/assets/places/ballroom.webp);--dusk:30,56,54}
+.at-corridor{--pic:url(/assets/places/corridor.webp);--dusk:82,60,54}
+.at-bookshop{--pic:url(/assets/places/bookshop.webp);--dusk:58,54,42}
+.at-train{--pic:url(/assets/places/train.webp);--dusk:54,68,90}
+@media(max-aspect-ratio:4/5){
+  .at-class{--pic:url(/assets/places/class-s.webp)}
+  .at-floor{--pic:url(/assets/places/floor-s.webp)}
+  .at-rooftop{--pic:url(/assets/places/rooftop-s.webp)}
+  .at-music{--pic:url(/assets/places/music-s.webp)}
+  .at-konbini{--pic:url(/assets/places/konbini-s.webp)}
+  .at-shrine{--pic:url(/assets/places/shrine-s.webp)}
+  .at-river{--pic:url(/assets/places/river-s.webp)}
+  .at-classnight{--pic:url(/assets/places/classnight-s.webp)}
+  .at-sanctuary{--pic:url(/assets/places/sanctuary-s.webp)}
+  .at-ballroom{--pic:url(/assets/places/ballroom-s.webp)}
+  .at-corridor{--pic:url(/assets/places/corridor-s.webp)}
+  .at-bookshop{--pic:url(/assets/places/bookshop-s.webp)}
+  .at-train{--pic:url(/assets/places/train-s.webp)}
+}
+@media(max-width:350px){.btn{font-size:19px;padding:0 20px}}
