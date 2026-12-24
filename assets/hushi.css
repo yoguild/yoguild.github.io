@@ -5,6 +5,7 @@
 .ground{position:fixed;inset:0;z-index:-1;background:#2b2631;pointer-events:none;overflow:hidden}
 .pl{position:absolute;inset:0;overflow:hidden;visibility:hidden}
 .pl.on{visibility:visible}
+.pl>div{position:absolute;inset:0}
 .pl i{position:absolute;inset:-4% 0;background:var(--pic) center/cover;will-change:transform}
 /* Soft colour under the words, the clear picture where the phone is. */
 .pl b{position:absolute;inset:0}

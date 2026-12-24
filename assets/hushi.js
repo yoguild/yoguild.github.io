@@ -14,36 +14,69 @@
     if (!places[name]) {
       var el = document.createElement('div');
       el.className = 'pl at-' + name;
-      el.innerHTML = '<i></i><b></b>';
+      el.innerHTML = '<div><i></i><b></b></div>';
       ground.append(el);
       places[name] = el;
     }
     return places[name];
   }
+  // The opening circle: a round box grows while what is in it shrinks back by the same amount, so the picture stands still. Both are
+  // plain scaling, which the graphics chip does alone; a growing clip-path stuttered on a real phone (RMX2170, 2026-12-25).
+  var GROW = [], HOLD = [];
+  (function () {
+    var x0;
+    for (var k = 0; k <= 44; k++) {
+      var u = .1 * Math.pow(10, k / 44), v = 1 - u, x = 1.35 * v * v * u + .6 * v * u * u + u * u * u, size = u * u * (3 - 2 * u);
+      if (!k) x0 = x;
+      var at = Math.min(1, (x - x0) / (1 - x0));
+      GROW.push({ offset: at, transform: 'scale(' + size + ')' });
+      HOLD.push({ offset: at, transform: 'scale(' + 1 / size + ')' });
+    }
+  })();
+  function shape(el, cx, cy, far) {
+    var box = el.style, inner = el.firstChild.style, px = function (n) { return n + 'px'; };
+    if (far === undefined) { box.inset = box.width = box.height = box.borderRadius = box.willChange = inner.cssText = ''; return; }
+    box.inset = px(cy - far) + ' auto auto ' + px(cx - far);
+    box.width = box.height = px(far * 2);
+    box.borderRadius = '50%';
+    box.willChange = 'transform';
+    inner.cssText = 'inset:' + px(far - cy) + ' auto auto ' + px(far - cx) + ';width:' + px(ground.clientWidth) + ';height:' + px(ground.clientHeight) + ';transform-origin:' + px(cx) + ' ' + px(cy) + ';will-change:transform';
+  }
+  function settle(el) {
+    if (el.opening) el.opening.cancel();
+    if (el.hold) el.hold.cancel();
+    el.opening = el.hold = null;
+    shape(el);
+  }
+
   // The next place opens out of the phone, or out of whatever was pressed.
   function paint(name, from) {
     var el = place(name), last = here;
     el.dataset.side = active.dataset.side;
     if (el === last) return;
     here = el;
-    var off = function () { if (here === el) Object.keys(places).forEach(function (k) { if (places[k] !== el) places[k].classList.remove('on'); }); };
+    var off = function () { if (here === el) Object.keys(places).forEach(function (k) { if (places[k] !== el) { places[k].classList.remove('on'); settle(places[k]); } }); };
     // Back to the place that is still under a half-open one: that one closes again.
     if (last && last.under === el && last.opening && last.opening.playState === 'running') {
       last.opening.reverse();
+      if (last.hold) last.hold.reverse();
       last.opening.onfinish = off;
       return;
     }
-    if (el.opening) el.opening.cancel();
+    settle(el);
     el.under = last;
     el.style.zIndex = ++z;
     el.classList.add('on');
     if (!last) return;
-    if (calm) { el.opening = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 }); el.opening.onfinish = off; return; }
+    var done = function () { settle(el); off(); };
+    if (calm) { el.opening = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 }); el.opening.onfinish = done; return; }
     var r = from && from.getBoundingClientRect(), cx = W / 2, cy = H;
     if (r && r.width) { cx = r.left + r.width / 2; cy = Math.max(0, Math.min(H, r.top + r.height / 2)); }
     var far = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + 20;
-    el.opening = el.animate([{ clipPath: 'circle(0px at ' + cx + 'px ' + cy + 'px)' }, { clipPath: 'circle(' + far + 'px at ' + cx + 'px ' + cy + 'px)' }], { duration: 950, easing: 'cubic-bezier(.45,0,.2,1)' });
-    el.opening.onfinish = off;
+    shape(el, cx, cy, far);
+    el.opening = el.animate(GROW, { duration: 860, fill: 'both' });
+    el.hold = el.firstChild.animate(HOLD, { duration: 860, fill: 'both' });
+    el.opening.onfinish = done;
   }
 
   function show(name) {
@@ -100,7 +133,7 @@
     if (calm) return;
     // The picture drifts a little while its section passes.
     var gone = Math.max(0, Math.min(1, (H - tops[at]) / (now.offsetHeight + H)));
-    here.firstChild.style.transform = 'translate3d(0,' + ((.5 - gone) * 5).toFixed(2) + '%,0)';
+    here.firstChild.firstChild.style.transform = 'translate3d(0,' + ((.5 - gone) * 5).toFixed(2) + '%,0)';
     rows.forEach(function (ul) {
       var r = ul.parentNode.getBoundingClientRect(), t = (r.top + r.height / 2) / H;
       if (t > -.3 && t < 1.3) ul.style.transform = 'translateX(' + ((t - .5) * -ul.dataset.slide * W * .09).toFixed(1) + 'px)';
