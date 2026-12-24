@@ -1,5 +1,5 @@
 // Builds the pages of hushi.yoguild.com from hushi/ into dist-hushi/: /hushi/terms/ becomes /terms/, and so on.
-// The player app comes from app-dist/ (not in git) and goes to dist-hushi/_app/, which only the private link opens (hushi-worker.mjs).
+// The player app comes from app-dist/ (not in git) and goes to dist-hushi/_app/, which hushi-worker.mjs serves.
 // Make it in the app repo, apps/mobile: npx expo export -p web --output-dir <this folder>/app-dist
 // Publish: node build-hushi.mjs, then npx wrangler deploy -c wrangler.hushi.jsonc
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -30,6 +30,6 @@ for (const [from, to] of Object.entries(PAGES)) {
 }
 const urls = Object.values(PAGES).filter((p) => p.endsWith('index.html')).map((p) => `  <url><loc>https://hushi.yoguild.com/${p.replace('index.html', '')}</loc></url>`);
 writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
-writeFileSync(`${OUT}/robots.txt`, 'User-agent: *\nAllow: /\nDisallow: /try/\n\nSitemap: https://hushi.yoguild.com/sitemap.xml\n');
+writeFileSync(`${OUT}/robots.txt`, 'User-agent: *\nAllow: /\nDisallow: /play\n\nSitemap: https://hushi.yoguild.com/sitemap.xml\n');
 cpSync('app-dist', `${OUT}/_app`, { recursive: true });
 console.log(`${OUT}: ${Object.keys(PAGES).length} pages`);

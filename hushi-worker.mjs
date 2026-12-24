@@ -1,9 +1,8 @@
-// hushi.yoguild.com. Everyone gets the pages; the player app (_app/) opens only in a browser that came through the private link
-// https://hushi.yoguild.com/try/<TRY_KEY>, which leaves a cookie. TRY_KEY is a Worker secret: this repo is public.
-// /try/off closes it again in that browser. Without TRY_KEY nobody gets in.
+// hushi.yoguild.com: the site's pages and the player app (_app/), open to everyone outside the EEA. The front page is the site's until a
+// browser has opened the app (/play, or any page of it): a cookie remembers that, and "/" is the app from then on.
 import { closed, inEea } from './eea.mjs';
 
-const COOKIE = 'hushi_try';
+const COOKIE = 'hushi_app';
 const APP = '/_app';
 const NINETY_DAYS = 90 * 24 * 60 * 60;
 /** Pages of the site that stay the site's own inside the app too. */
@@ -30,7 +29,9 @@ function hidden(pathname) {
   }
 }
 
-const cookieOf = (req) => (req.headers.get('cookie') ?? '').split(/;\s*/).find((c) => c.startsWith(`${COOKIE}=`))?.slice(COOKIE.length + 1);
+const ATTRIBUTES = 'Path=/; HttpOnly; Secure; SameSite=Lax';
+const OPENED = `${COOKIE}=1; Max-Age=${NINETY_DAYS}; ${ATTRIBUTES}`;
+const opened = (req) => (req.headers.get('cookie') ?? '').split(/;\s*/).includes(`${COOKIE}=1`);
 
 export default {
   async fetch(req, env) {
@@ -47,11 +48,9 @@ export default {
       const to = res.status >= 300 && res.status < 400 && res.status !== 304 && res.headers.get('location');
       return to ? asset(new URL(to, url).pathname) : res;
     };
-    const key = env.TRY_KEY;
 
-    const attributes = 'Path=/; HttpOnly; Secure; SameSite=Lax';
-    if (pathname === '/try/off') return redirect('/', `${COOKIE}=; Max-Age=0; ${attributes}`);
-    if (key && pathname === `/try/${key}`) return redirect('/', `${COOKIE}=${key}; Max-Age=${NINETY_DAYS}; ${attributes}`);
+    // The way in from the front page, and from the links of the private trial.
+    if (/^\/(play|try)(\/|$)/.test(pathname)) return redirect('/', OPENED);
 
     // The creator studio has an address of its own (studio-worker.mjs).
     const studio = pathname.match(STUDIO);
@@ -59,11 +58,10 @@ export default {
 
     // The app's files have no address of their own.
     if (hidden(pathname)) return asset('/no-such-page');
-    const inside = !!key && cookieOf(req) === key;
-    if (!inside || SITE_PAGE.test(pathname)) return asset(pathname);
-    if (inEea(req)) return pathname.startsWith('/assets/') ? asset(pathname) : closed(await asset('/eu'));
-
+    if (SITE_PAGE.test(pathname) || (pathname === '/' && !opened(req))) return asset(pathname);
     const file = /\.[^/]+$/.test(pathname);
+    if (inEea(req)) return file && !pathname.startsWith('/_expo/') ? asset(pathname) : closed(await asset('/eu'));
+
     if (file) {
       const own = await appFile(pathname);
       if (own.status !== 404) return answer(own, /^\/(_expo\/static|assets)\//.test(pathname) ? 'private, max-age=31536000, immutable' : 'no-cache');
@@ -72,7 +70,9 @@ export default {
       if (site.status !== 404 || pathname.startsWith('/_expo/') || pathname.startsWith('/assets/')) return site;
     }
     // no-transform: Cloudflare must not add its visitor counter to the app's page (addresses carry sign-in codes).
-    return answer(await asset(`${APP}/`), 'no-store, no-transform');
+    const page = answer(await asset(`${APP}/`), 'no-store, no-transform');
+    if (!opened(req)) page.headers.append('set-cookie', OPENED);
+    return page;
   },
 };
 
