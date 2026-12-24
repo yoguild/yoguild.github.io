@@ -12,7 +12,7 @@ const inline = (t) =>
     .replace(/</g, '&lt;')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/https:\/\/[^\s)]+[^\s).,]/g, '<a href="$&">$&</a>')
-    .replace(/[\w.]+@gmail\.com/g, '<a href="mailto:$&">$&</a>');
+    .replace(/[\w.]+@yoguild\.com/g, '<a href="mailto:$&">$&</a>');
 
 /** Headings, paragraphs, and lists (bullets or numbers, one level of bullets inside). Anything else stops the build. */
 function article(md) {
