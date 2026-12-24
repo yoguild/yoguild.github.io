@@ -1,4 +1,4 @@
-# Hushi's pages live at hushi.yoguild.com. The studio keeps its old address until it moves to hushi.yoguild.com/studio.
+# Hushi's pages live at hushi.yoguild.com, the Creator studio at studio.yoguild.com.
 /hushi/creators/online/* https://studio.yoguild.com/ 302
 /hushi https://hushi.yoguild.com/ 302
 /hushi/* https://hushi.yoguild.com/:splat 302
