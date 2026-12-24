@@ -6,3 +6,7 @@
 node_modules
 wrangler.jsonc
 hushi/creators/online
+dist-hushi
+build-hushi.mjs
+wrangler.hushi.jsonc
+dist-hushi/

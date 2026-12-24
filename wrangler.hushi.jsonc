@@ -1,0 +1,10 @@
+{
+  // hushi.yoguild.com. Build first: node build-hushi.mjs. Deploy: npx wrangler deploy -c wrangler.hushi.jsonc
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "hushi-web",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "dist-hushi", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "hushi.yoguild.com", "custom_domain": true }]
+}
