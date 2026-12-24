@@ -2,3 +2,5 @@
 dist-hushi/
 app-dist/
 .dev.vars
+studio-app/
+studio-dist/

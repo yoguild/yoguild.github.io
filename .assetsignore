@@ -13,3 +13,10 @@ dist-hushi/
 app-dist
 hushi-worker.mjs
 .dev.vars
+eea.mjs
+studio-worker.mjs
+build-studio.mjs
+wrangler.studio.jsonc
+studio-app
+studio-dist
+build-legal.mjs

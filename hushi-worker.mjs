@@ -1,6 +1,8 @@
 // hushi.yoguild.com. Everyone gets the pages; the player app (_app/) opens only in a browser that came through the private link
 // https://hushi.yoguild.com/try/<TRY_KEY>, which leaves a cookie. TRY_KEY is a Worker secret: this repo is public.
 // /try/off closes it again in that browser. Without TRY_KEY nobody gets in.
+import { closed, inEea } from './eea.mjs';
+
 const COOKIE = 'hushi_try';
 const APP = '/_app';
 const NINETY_DAYS = 90 * 24 * 60 * 60;
@@ -51,14 +53,15 @@ export default {
     if (pathname === '/try/off') return redirect('/', `${COOKIE}=; Max-Age=0; ${attributes}`);
     if (key && pathname === `/try/${key}`) return redirect('/', `${COOKIE}=${key}; Max-Age=${NINETY_DAYS}; ${attributes}`);
 
-    // The creator studio still runs on its old address.
+    // The creator studio has an address of its own (studio-worker.mjs).
     const studio = pathname.match(STUDIO);
-    if (studio) return Response.redirect(`https://yoguild.github.io/hushi/creators/online/${studio[1] ?? ''}${url.search}`, 302);
+    if (studio) return Response.redirect(`https://studio.yoguild.com/${url.search}`, 302);
 
     // The app's files have no address of their own.
     if (hidden(pathname)) return asset('/no-such-page');
     const inside = !!key && cookieOf(req) === key;
     if (!inside || SITE_PAGE.test(pathname)) return asset(pathname);
+    if (inEea(req)) return pathname.startsWith('/assets/') ? asset(pathname) : closed(await asset('/eu'));
 
     const file = /\.[^/]+$/.test(pathname);
     if (file) {

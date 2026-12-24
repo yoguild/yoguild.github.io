@@ -1,0 +1,11 @@
+{
+  // studio.yoguild.com. Build first: node build-studio.mjs. Deploy: npx wrangler deploy -c wrangler.studio.jsonc
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "hushi-studio",
+  "main": "studio-worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "studio-dist", "binding": "ASSETS", "run_worker_first": true, "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "studio.yoguild.com", "custom_domain": true }]
+}
