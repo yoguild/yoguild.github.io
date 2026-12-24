@@ -10,3 +10,6 @@ dist-hushi
 build-hushi.mjs
 wrangler.hushi.jsonc
 dist-hushi/
+app-dist
+hushi-worker.mjs
+.dev.vars

@@ -1,2 +1,4 @@
 .wrangler/
 dist-hushi/
+app-dist/
+.dev.vars
