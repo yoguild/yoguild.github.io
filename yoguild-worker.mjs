@@ -6,8 +6,6 @@
 export const REASONS = { bug: 'Bug', billing: 'Gems or billing', account: 'Account', idea: 'Idea', other: 'Something else' };
 const MIN = 10;
 const MAX = 2000;
-const FILES = 3;
-const BYTES = 4 * 1024 * 1024; // all files together; the free plan gives a request 10 ms of work
 const EMAIL = /^[^@\s<>(),;:"\\[\]]+@[^@\s<>(),;:"\\[\]]+\.[^@\s<>(),;:"\\[\]]+$/;
 
 /** The form's fields as a letter, or null when something is missing or odd (the page checks the same before it sends). */
@@ -19,31 +17,8 @@ export function readLetter(form) {
   return { about: REASONS[about], email, text };
 }
 
-/** What a file really is, by its first bytes: its name and the browser's word for it prove nothing. */
-const KINDS = [
-  ['jpg', 'image/jpeg', (b) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff],
-  ['png', 'image/png', (b) => b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47],
-  ['webp', 'image/webp', (b) => String.fromCharCode(...b.subarray(0, 4), ...b.subarray(8, 12)) === 'RIFFWEBP'],
-  ['pdf', 'application/pdf', (b) => String.fromCharCode(...b.subarray(0, 5)) === '%PDF-'],
-];
-
-/** The form's files, ready for the email, or null when one may not come along. */
-export async function readFiles(form) {
-  const files = form.getAll('files').filter((f) => typeof f !== 'string' && f.size > 0); // an empty picker sends one file of 0 bytes
-  if (files.length > FILES || files.reduce((n, f) => n + f.size, 0) > BYTES) return null;
-  const out = [];
-  for (const f of files) {
-    const content = await f.arrayBuffer();
-    const kind = KINDS.find(([, , is]) => is(new Uint8Array(content, 0, Math.min(12, content.byteLength))));
-    if (!kind) return null;
-    const name = f.name.replace(/\.[^.]*$/, '').replace(/[^\p{L}\p{N} _-]+/gu, ' ').trim().slice(0, 60) || 'file';
-    out.push({ filename: `${out.length + 1} ${name}.${kind[0]}`, type: kind[1], disposition: 'attachment', content });
-  }
-  return out;
-}
-
-const PAGE = { invalid: ['Check the form.', 'Something is missing: what it is about, a message of 10 to 2,000 characters, or your email address.'], files: ['Those files cannot come along.', 'Add up to 3 pictures (JPG, PNG or WebP) or PDFs, 4 MB together.'], busy: ['Too many messages at once.', 'Wait a minute, then send it again.'], failed: ['Your message was not sent.', 'Something went wrong on our side. Try again, or write to support@yoguild.com.'] };
-const STATUS = { sent: 200, invalid: 400, files: 400, busy: 429, failed: 502 };
+const PAGE = { invalid: ['Check the form.', 'Something is missing: what it is about, a message of 10 to 2,000 characters, or your email address.'], busy: ['Too many messages at once.', 'Wait a minute, then send it again.'], failed: ['Your message was not sent.', 'Something went wrong on our side. Try again, or write to support@yoguild.com.'] };
+const STATUS = { sent: 200, invalid: 400, busy: 429, failed: 502 };
 
 /** The page's script reads the code; a browser without scripts gets a page. */
 function answer(req, code) {
@@ -62,14 +37,9 @@ export default {
     const url = new URL(req.url);
     if (url.pathname !== '/contact/send') return env.ASSETS.fetch(req);
     if (req.method !== 'POST') return Response.redirect(`${url.origin}/contact/`, 303);
-    // Only our own page may send, and only a form's worth of text and files.
+    // Only our own page may send, and only a form's worth of text.
     const size = Number(req.headers.get('content-length')); // 0 when it is not told
-    if (req.headers.get('origin') !== url.origin || !size || size > BYTES + 20_000) return answer(req, 'invalid');
-
-    // Per visitor, and for everyone together, so nobody can flood the inbox. Counts are kept by Cloudflare for a minute.
-    const who = req.headers.get('cf-connecting-ip') ?? 'unknown';
-    // One after the other: a visitor who is over their own limit must not use up everyone's.
-    if (!(await env.PER_VISITOR.limit({ key: who })).success || !(await env.EVERYONE.limit({ key: 'all' })).success) return answer(req, 'busy');
+    if (req.headers.get('origin') !== url.origin || !size || size > 20_000) return answer(req, 'invalid');
 
     const form = await req.formData().catch(() => null);
     if (!form) return answer(req, 'invalid');
@@ -77,8 +47,11 @@ export default {
     if (form.get('website')) return answer(req, 'sent');
     const letter = readLetter(form);
     if (!letter) return answer(req, 'invalid');
-    const attachments = await readFiles(form);
-    if (!attachments) return answer(req, 'files');
+
+    // Per visitor, and for everyone together, so nobody can flood the inbox. Counts are kept by Cloudflare for a minute.
+    const who = req.headers.get('cf-connecting-ip') ?? 'unknown';
+    const free = await Promise.all([env.PER_VISITOR.limit({ key: who }), env.EVERYONE.limit({ key: 'all' })]);
+    if (free.some((l) => !l.success)) return answer(req, 'busy');
 
     try {
       await env.EMAIL.send({
@@ -86,8 +59,7 @@ export default {
         from: { email: 'contact@yoguild.com', name: 'YO Guild contact page' },
         replyTo: letter.email,
         subject: `Contact page: ${letter.about}`,
-        text: `${letter.text}\n\n--\nAbout: ${letter.about}\nFrom: ${letter.email} (typed by the visitor, not checked)\n${attachments.length ? `Files: ${attachments.length}, from a stranger. Open them with care.\n` : ''}Your reply to this email goes to that address.`,
-        ...(attachments.length ? { attachments } : {}),
+        text: `${letter.text}\n\n--\nAbout: ${letter.about}\nFrom: ${letter.email} (typed by the visitor, not checked)\nYour reply to this email goes to that address.`,
       });
     } catch (e) {
       console.error('contact page:', e?.code ?? 'no code'); // never the letter or an address
