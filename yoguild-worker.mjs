@@ -27,6 +27,18 @@ const KINDS = [
   ['pdf', 'application/pdf', (b) => String.fromCharCode(...b.subarray(0, 5)) === '%PDF-'],
 ];
 
+/** Text has no such mark: it must be named .txt or .md and read as plain text (the first 64 KB, to stay quick). It leaves as text, whatever is in it. */
+function textKind(name, bytes) {
+  const ext = /\.(txt|md)$/i.exec(name)?.[1].toLowerCase();
+  if (!ext) return null;
+  try {
+    const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(0, 65536), { stream: true });
+    return /[\x00-\x08\x0e-\x1f]/.test(text) ? null : [ext, 'text/plain'];
+  } catch {
+    return null;
+  }
+}
+
 /** The form's files, ready for the email, or null when one may not come along. */
 export async function readFiles(form) {
   const files = form.getAll('files').filter((f) => typeof f !== 'string' && f.size > 0); // an empty picker sends one file of 0 bytes
@@ -34,7 +46,8 @@ export async function readFiles(form) {
   const out = [];
   for (const f of files) {
     const content = await f.arrayBuffer();
-    const kind = KINDS.find(([, , is]) => is(new Uint8Array(content, 0, Math.min(12, content.byteLength))));
+    const bytes = new Uint8Array(content);
+    const kind = KINDS.find(([, , is]) => is(bytes.subarray(0, 12))) ?? textKind(f.name, bytes);
     if (!kind) return null;
     const name = f.name.replace(/\.[^.]*$/, '').replace(/[^\p{L}\p{N} _-]+/gu, ' ').trim().slice(0, 60) || 'file';
     out.push({ filename: `${out.length + 1} ${name}.${kind[0]}`, type: kind[1], disposition: 'attachment', content });
@@ -42,7 +55,7 @@ export async function readFiles(form) {
   return out;
 }
 
-const PAGE = { invalid: ['Check the form.', 'Something is missing: what it is about, a message of 10 to 2,000 characters, or your email address.'], files: ['Those files cannot come along.', 'Add up to 3 pictures (JPG, PNG or WebP) or PDFs, 2 MB together.'], busy: ['Too many messages at once.', 'Wait a minute, then send it again.'], failed: ['Your message was not sent.', 'Something went wrong on our side. Try again, or write to support@yoguild.com.'] };
+const PAGE = { invalid: ['Check the form.', 'Something is missing: what it is about, a message of 10 to 2,000 characters, or your email address.'], files: ['Those files cannot come along.', 'Add up to 3 files, 2 MB together: pictures (JPG, PNG or WebP), PDF, TXT or MD.'], busy: ['Too many messages at once.', 'Wait a minute, then send it again.'], failed: ['Your message was not sent.', 'Something went wrong on our side. Try again, or write to support@yoguild.com.'] };
 const STATUS = { sent: 200, invalid: 400, files: 400, busy: 429, failed: 502 };
 
 /** The page's script reads the code; a browser without scripts gets a page. */

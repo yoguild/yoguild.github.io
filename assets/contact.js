@@ -4,7 +4,7 @@
   var form = $('.letter'), told = $('.told'), send = $('.send'), post = $('.post'), copy = $('.copy');
   var TOLD = {
     invalid: 'Check what it is about, your message and your email address.',
-    files: 'Those files cannot come along: up to 3 pictures (JPG, PNG or WebP) or PDFs, 2 MB together.',
+    files: 'Those files cannot come along: up to 3 pictures, PDF, TXT or MD files, 2 MB together.',
     busy: 'Too many messages at once. Wait a minute, then send it again.',
     failed: 'Your message was not sent. Try again in a moment. What you wrote is still here.',
   };
@@ -22,8 +22,13 @@
   function say(text) { told.textContent = text; }
 
   // Pictures are made smaller here: quicker to send, and what a camera hides in a photo (such as the place) stays behind.
+  // 'PDF', 'TXT', 'MD', 'picture', or nothing when the file may not come along. Browsers often do not know what .md is, so the name decides.
+  function kind(f) {
+    var ext = (/\.(pdf|txt|md)$/i.exec(f.name) || [])[1];
+    return ext ? ext.toUpperCase() : /^image\/(?!svg)/.test(f.type) ? 'picture' : '';
+  }
   function smaller(file) {
-    if (file.type === 'application/pdf') return Promise.resolve(file);
+    if (kind(file) !== 'picture') return Promise.resolve(file);
     return createImageBitmap(file).then(function (pic) {
       var by = Math.min(1, 1600 / Math.max(pic.width, pic.height)), c = document.createElement('canvas'), x = c.getContext('2d');
       c.width = Math.max(1, Math.round(pic.width * by));
@@ -43,7 +48,7 @@
     files.forEach(function (f, at) {
       var li = document.createElement('li'), sheet = document.createElement('span'), name = document.createElement('b'), much = document.createElement('small'), off = document.createElement('button');
       sheet.className = 'sheet';
-      if (f.type === 'application/pdf') sheet.textContent = 'PDF';
+      if (kind(f) !== 'picture') sheet.textContent = kind(f);
       else { var pic = new Image(); pic.alt = ''; pic.src = URL.createObjectURL(f); sheet.append(pic); }
       name.textContent = name.title = f.name;
       much.textContent = size(f.size);
@@ -58,8 +63,8 @@
     var added = Array.prototype.slice.call(picker.files);
     picker.value = '';
     if (!added.length || busy) return;
-    var odd = added.filter(function (f) { return !/^(image\/(jpeg|png|webp)|application\/pdf)$/.test(f.type); });
-    if (odd.length) return say('Only pictures (JPG, PNG or WebP) and PDFs can come along.');
+    var odd = added.filter(function (f) { return !kind(f); });
+    if (odd.length) return say('Only pictures, PDF, TXT and MD files can come along.');
     if (files.length + added.length > MOST) return say('Up to 3 files. Remove one first.');
     say('Adding…');
     Promise.all(added.map(smaller)).then(function (ready) {
