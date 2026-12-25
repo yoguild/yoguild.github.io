@@ -1,0 +1,59 @@
+/* The creators page, on top of hushi.css: the studio window with a reader's phone in front of it, the two lists, the gap on the shelf. */
+
+/* Stacked page: each section carries its own studio picture. */
+.pane{max-width:400px;overflow:hidden;border-radius:26px;background:#14172f;box-shadow:0 30px 50px -30px rgba(12,9,16,.6)}
+.pane img{width:100%;height:auto}
+.hero .pane{margin:34px auto 0;max-height:min(112vw,460px)}
+.pair{display:grid;gap:18px;margin-top:32px}
+.pair .still.still{margin-top:0;grid-column:auto;grid-row:auto}
+.who{grid-template-columns:1fr}
+.go-to [aria-pressed=true]{cursor:default}
+.list{margin-top:34px;display:grid;gap:0}
+.list li{padding:18px 0 20px;border-top:1.5px solid rgba(244,235,221,.32)}
+.list h3{font-size:clamp(26px,2.2vw,34px)}
+.txt .list p{margin-top:8px;font-size:clamp(18px,1.35vw,20px);max-width:27em}
+.feat .txt p+p{margin-top:.7em}
+
+/* The end: the bookshelf, with a gap in it. */
+.end-in{padding:0 var(--pad)}
+.end-in h2{margin:0;max-width:8em}
+.end-in .btn{margin-top:32px}
+.end-in p{margin-top:18px;max-width:31em}
+.end .shelf{margin-top:clamp(40px,5vw,72px)}
+.yours{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;text-align:center;text-decoration:none;font-weight:700;font-size:clamp(17px,1.4vw,21px);line-height:1.15;color:var(--paper);background:rgba(var(--dusk),.6);border:2px dashed rgba(244,235,221,.6);box-shadow:none;filter:none;transition:background-color .2s,color .2s,transform .42s var(--ease)}
+.yours svg{width:30px;height:30px;fill:currentColor}
+.yours:hover{background:var(--paper);color:var(--ink)}
+
+@media(min-width:700px){
+  html:not(.walk-on) .feat .pair{grid-column:2;grid-row:1/span 2}
+  html:not(.walk-on) .hero .pane{margin:0}
+}
+
+/* One window, all the way down */
+.desk,.walk-on .pair{display:none}
+.walk-on .track{position:absolute;inset:0;z-index:3;pointer-events:none}
+.walk-on .stage{margin-bottom:0}
+.walk-on .desk{--h:min(74vh,700px,47vw);display:block;position:absolute;left:50%;top:50%;width:calc(var(--h)*.9474);height:var(--h);margin:calc(var(--h)*-.5) 0 0 calc(var(--h)*-.4737);will-change:transform}
+.win{position:absolute;inset:0;overflow:hidden;border-radius:22px;background:#14172f;outline:8px solid #14172f;box-shadow:0 50px 80px -34px rgba(12,9,16,.55),0 8px 22px -8px rgba(12,9,16,.35);transition:opacity .35s,transform .62s var(--ease),visibility 0s}
+.win img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .35s}
+.win img.on{opacity:1}
+.walk-on .stage .desk .phone{--ph:calc(var(--h)*.66);left:auto;right:-26px;top:auto;bottom:-34px;margin:0;transform-origin:50% 100%;transition:opacity .3s,transform .62s var(--ease),right .62s var(--ease),visibility 0s}
+.bare .phone{opacity:0;visibility:hidden;transform:translateY(60px);transition-delay:0s,0s,0s,.4s!important}
+.alone .win{opacity:0;visibility:hidden;transform:translateY(40px);transition-delay:0s,0s,.4s}
+.walk-on .stage .alone .phone{right:calc(50% - var(--ph)*.2413);transform:scale(1.55)}
+
+.walk-on .hero .txt{width:min(47%,680px)}
+.walk-on .hero h1{font-size:clamp(46px,6vw,96px)}
+.walk-on .hero .say{max-width:21em}
+.walk-on .feat:not(.flip)>.txt{width:min(43%,600px)}
+.walk-on .feat h2{font-size:clamp(44px,5.3vw,84px)}
+.walk-on .feat>.lift{width:min(41%,520px)}
+.walk-on .feat.flip>*{margin-left:auto;width:min(41%,540px)}
+.walk-on .ways{min-height:138vh}
+
+@media(prefers-reduced-motion:reduce){
+  .win,.win img,.walk-on .stage .desk .phone{transition:opacity .25s}
+  .bare .phone,.alone .win{transform:none}
+}
+html:not(.js) .pair .phone{display:none}
+.walk-off .pl.at-classnight b{background:rgba(var(--dusk),.72)!important}

@@ -25,6 +25,13 @@ For the public site only. The Hushi app has its own rules (`apps/mobile/DESIGN_S
 - Dying exists only in some worlds, and coming back can cost gems: never call it free.
 - A world's current pictures are the ones its live record names, which may differ from `cover.webp`.
 
+- Creators page: 10 drafts, five places, the first three editor reads free and then 200 gems for three, Build with AI 250 gems, figures from ten stories on. These are settings in the app's database, so check them there before changing a number.
+- Creators earn gems from gifts. Never say or hint that gems are money, or that payouts are coming.
+
+## The creators page
+
+One studio window stays in view instead of the phone, with a reader's phone in front of it: what the writer typed, beside what a reader got. `creators.css` sits on top of `hushi.css`; `creators.js` opens the places the same way as `hushi.js` (that part is copied, so change both). The studio pictures (`assets/screens/studio-*.webp`, `-s` for phones) are the real studio with *P.S. I Hate You* in it, on a local test copy. Show nothing past Chapter 2 and no secrets.
+
 ## Adding a place
 
 Draw it 2560x1440 without people or text, soften the colours, save `assets/places/<name>.webp` (1920x1080) and `<name>-s.webp` (780x1083, the middle), add both lines with a tint to `places.css`, then give the section `class="at-<name>"` and `data-place="<name>"`.

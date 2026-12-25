@@ -94,7 +94,7 @@
       });
     }, Promise.resolve());
   }
-  window.HushiPhone = { play: play };
+  window.HushiPhone = { play: play, chats: CHATS };
   document.querySelectorAll('.hp[data-chat]').forEach(function (el) {
     play(el, el.dataset.chat, true);
     if (calm || !('IntersectionObserver' in window)) return;
