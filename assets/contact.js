@@ -4,11 +4,11 @@
   var form = $('.letter'), told = $('.told'), send = $('.send'), post = $('.post'), copy = $('.copy');
   var TOLD = {
     invalid: 'Check what it is about, your message and your email address.',
-    files: 'Those files cannot come along: up to 3 pictures (JPG, PNG or WebP) or PDFs, 4 MB together.',
+    files: 'Those files cannot come along: up to 3 pictures (JPG, PNG or WebP) or PDFs, 2 MB together.',
     busy: 'Too many messages at once. Wait a minute, then send it again.',
     failed: 'Your message was not sent. Try again in a moment. What you wrote is still here.',
   };
-  var busy = false, picker = form.files, files = [], list = $('.files'), MOST = 3, BYTES = 4 * 1024 * 1024;
+  var busy = false, picker = form.files, files = [], list = $('.files'), MOST = 3, BYTES = 2 * 1024 * 1024;
 
   // What is missing, in our words and next to the button; the first field with a problem gets the focus.
   function problem() {
@@ -25,14 +25,14 @@
   function smaller(file) {
     if (file.type === 'application/pdf') return Promise.resolve(file);
     return createImageBitmap(file).then(function (pic) {
-      var by = Math.min(1, 2000 / Math.max(pic.width, pic.height)), c = document.createElement('canvas'), x = c.getContext('2d');
+      var by = Math.min(1, 1600 / Math.max(pic.width, pic.height)), c = document.createElement('canvas'), x = c.getContext('2d');
       c.width = Math.max(1, Math.round(pic.width * by));
       c.height = Math.max(1, Math.round(pic.height * by));
       x.fillStyle = '#fff';
       x.fillRect(0, 0, c.width, c.height);
       x.drawImage(pic, 0, 0, c.width, c.height);
       return new Promise(function (done, no) {
-        c.toBlob(function (b) { if (b) done(new File([b], file.name.replace(/\.[^.]*$/, '') + '.jpg', { type: 'image/jpeg' })); else no(); }, 'image/jpeg', .85);
+        c.toBlob(function (b) { if (b) done(new File([b], file.name.replace(/\.[^.]*$/, '') + '.jpg', { type: 'image/jpeg' })); else no(); }, 'image/jpeg', .8);
       });
     });
   }
@@ -63,7 +63,7 @@
     if (files.length + added.length > MOST) return say('Up to 3 files. Remove one first.');
     say('Adding…');
     Promise.all(added.map(smaller)).then(function (ready) {
-      if (files.concat(ready).reduce(function (n, f) { return n + f.size; }, 0) > BYTES) return say('Too big: 4 MB together at most.');
+      if (files.concat(ready).reduce(function (n, f) { return n + f.size; }, 0) > BYTES) return say('Too big: 2 MB together at most.');
       if (files.length + ready.length > MOST) return say('Up to 3 files. Remove one first.');
       files = files.concat(ready);
       show();
@@ -91,7 +91,7 @@
     }
     busy = true;
     send.setAttribute('aria-disabled', 'true');
-    say('Sending…');
+    say(files.length ? 'Sending. Files can take half a minute…' : 'Sending…');
     var body = new FormData(form), stop = new AbortController(), late = setTimeout(function () { stop.abort(); }, files.length ? 90000 : 20000);
     body.delete('files');
     files.forEach(function (f) { body.append('files', f); });

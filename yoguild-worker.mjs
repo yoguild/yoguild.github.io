@@ -7,7 +7,7 @@ export const REASONS = { bug: 'Bug', billing: 'Gems or billing', account: 'Accou
 const MIN = 10;
 const MAX = 2000;
 const FILES = 3;
-const BYTES = 4 * 1024 * 1024; // all files together; the free plan gives a request 10 ms of work
+const BYTES = 2 * 1024 * 1024; // all files together. Measured live 2026-12-25: 2 MB takes 18 s, 3 MB 21 s, and the mail service hangs up at 30 s (4 MB)
 const EMAIL = /^[^@\s<>(),;:"\\[\]]+@[^@\s<>(),;:"\\[\]]+\.[^@\s<>(),;:"\\[\]]+$/;
 
 /** The form's fields as a letter, or null when something is missing or odd (the page checks the same before it sends). */
@@ -42,7 +42,7 @@ export async function readFiles(form) {
   return out;
 }
 
-const PAGE = { invalid: ['Check the form.', 'Something is missing: what it is about, a message of 10 to 2,000 characters, or your email address.'], files: ['Those files cannot come along.', 'Add up to 3 pictures (JPG, PNG or WebP) or PDFs, 4 MB together.'], busy: ['Too many messages at once.', 'Wait a minute, then send it again.'], failed: ['Your message was not sent.', 'Something went wrong on our side. Try again, or write to support@yoguild.com.'] };
+const PAGE = { invalid: ['Check the form.', 'Something is missing: what it is about, a message of 10 to 2,000 characters, or your email address.'], files: ['Those files cannot come along.', 'Add up to 3 pictures (JPG, PNG or WebP) or PDFs, 2 MB together.'], busy: ['Too many messages at once.', 'Wait a minute, then send it again.'], failed: ['Your message was not sent.', 'Something went wrong on our side. Try again, or write to support@yoguild.com.'] };
 const STATUS = { sent: 200, invalid: 400, files: 400, busy: 429, failed: 502 };
 
 /** The page's script reads the code; a browser without scripts gets a page. */
