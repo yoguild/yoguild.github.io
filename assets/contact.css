@@ -2,6 +2,8 @@
 @font-face{font-family:Kalam;src:url(/assets/fonts/kalam-latin.woff2) format("woff2");font-display:swap}
 .logo{display:block;width:42px;aspect-ratio:158/144;background:currentColor;-webkit-mask:url(/assets/yoguild-logo.svg) center/contain no-repeat;mask:url(/assets/yoguild-logo.svg) center/contain no-repeat}
 .brand{white-space:nowrap}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.foot{margin-top:auto}
 .room{position:relative;isolation:isolate}
 .room>.bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(var(--dusk),.8),rgba(var(--dusk),.8)),var(--pic) center/cover}
 main{display:grid;gap:44px;padding:clamp(20px,4vw,56px) var(--pad) clamp(72px,9vw,130px)}
@@ -16,7 +18,7 @@ h1{font-size:clamp(56px,8.4vw,128px);line-height:.9;letter-spacing:-.035em}
 .post{position:relative;width:min(100%,600px)}
 
 /* The sheet */
-.letter{display:grid;gap:26px;padding:clamp(24px,3vw,40px) clamp(20px,3vw,42px) clamp(24px,2.6vw,34px);background:#f7f1e3;color:#2f2a3d;border-radius:6px;box-shadow:0 40px 60px -34px rgba(8,5,12,.75);transform-origin:50% 100%;transition:transform .55s var(--ease),opacity .25s .3s}
+.letter{display:grid;gap:26px;padding:clamp(24px,3vw,40px) clamp(20px,3vw,42px) clamp(24px,2.6vw,34px);background:#f7f1e3;color:#2f2a3d;border-radius:6px;box-shadow:0 40px 60px -34px rgba(8,5,12,.75);transform-origin:50% 110px;transition:transform .55s var(--ease),opacity .25s .3s}
 .letter fieldset{border:0;margin:0;padding:0;min-width:0}
 .letter legend,.letter label.name{display:block;padding:0;font-weight:700;font-size:19px;margin-bottom:11px}
 .picks{display:flex;flex-wrap:wrap;gap:9px}
