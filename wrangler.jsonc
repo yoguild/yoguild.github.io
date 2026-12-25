@@ -2,10 +2,17 @@
   // The YO Guild website at yoguild.com. Deploy: npx wrangler deploy
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "yoguild-site",
+  "main": "yoguild-worker.mjs",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "preview_urls": false,
-  "assets": { "directory": ".", "not_found_handling": "404-page" },
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/contact/send"], "not_found_handling": "404-page" },
+  // The contact form. Its inbox is the secret CONTACT_TO (yoguild-worker.mjs).
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["contact@yoguild.com"] }],
+  "ratelimits": [
+    { "name": "PER_VISITOR", "namespace_id": "4101", "simple": { "limit": 3, "period": 60 } },
+    { "name": "EVERYONE", "namespace_id": "4102", "simple": { "limit": 20, "period": 60 } }
+  ],
   "routes": [
     { "pattern": "yoguild.com", "custom_domain": true },
     { "pattern": "www.yoguild.com", "custom_domain": true }

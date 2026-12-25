@@ -1,0 +1,69 @@
+/* The contact page (yoguild.com/contact/): one place, a letter you write on, and the envelope it goes into. With places.css. */
+@font-face{font-family:Kalam;src:url(/assets/fonts/kalam-latin.woff2) format("woff2");font-display:swap}
+.logo{display:block;width:42px;aspect-ratio:158/144;background:currentColor;-webkit-mask:url(/assets/yoguild-logo.svg) center/contain no-repeat;mask:url(/assets/yoguild-logo.svg) center/contain no-repeat}
+.brand{white-space:nowrap}
+.room{position:relative;isolation:isolate}
+.room>.bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(var(--dusk),.8),rgba(var(--dusk),.8)),var(--pic) center/cover}
+main{display:grid;gap:44px;padding:clamp(20px,4vw,56px) var(--pad) clamp(72px,9vw,130px)}
+h1{font-size:clamp(56px,8.4vw,128px);line-height:.9;letter-spacing:-.035em}
+.lead{margin-top:.9em;font-size:clamp(20px,1.8vw,25px);line-height:1.42;max-width:19em}
+.aside{display:grid;gap:14px;align-content:start;max-width:27em}
+.aside b{font-weight:700}
+.addr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.addr b{font-size:clamp(21px,1.7vw,24px);user-select:all}
+.copy{min-height:44px;padding:0 18px;border-radius:14px;border:1.5px solid rgba(244,235,221,.5);background:none;color:inherit;font:600 17px/1 Gabarito,sans-serif;cursor:pointer}
+.copy:hover{background:var(--paper);color:var(--ink)}
+.post{position:relative;width:min(100%,600px)}
+
+/* The sheet */
+.letter{display:grid;gap:26px;padding:clamp(24px,3vw,40px) clamp(20px,3vw,42px) clamp(24px,2.6vw,34px);background:#f7f1e3;color:#2f2a3d;border-radius:6px;box-shadow:0 40px 60px -34px rgba(8,5,12,.75);transform-origin:50% 100%;transition:transform .55s var(--ease),opacity .25s .3s}
+.letter fieldset{border:0;margin:0;padding:0;min-width:0}
+.letter legend,.letter label.name{display:block;padding:0;font-weight:700;font-size:19px;margin-bottom:11px}
+.picks{display:flex;flex-wrap:wrap;gap:9px}
+.picks label{position:relative;cursor:pointer}
+.picks input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.picks span{display:flex;align-items:center;min-height:44px;padding:0 17px;border-radius:14px;border:1.5px solid #8d8290;font-weight:600;font-size:17px;transition:background-color .2s,color .2s}
+.picks label:hover span{background:#ebe1cc}
+.picks input:checked+span{background:#3b3544;border-color:#3b3544;color:#f7f1e3}
+.picks input:focus-visible+span{outline:3px solid #9a4b38;outline-offset:3px}
+.letter textarea{display:block;width:100%;min-height:198px;padding:3px 4px;border:0;border-radius:3px;resize:vertical;field-sizing:content;max-height:70vh;color:#2f3757;background:repeating-linear-gradient(transparent 0 37px,#b9b2bd 37px 38px) local;font:400 22px/38px Kalam,cursive}
+.letter input[type=email]{display:block;width:100%;min-height:52px;padding:6px 14px;border:1.5px solid #8d8290;border-radius:14px;background:#fffaf0;color:inherit;font:500 19px/1.3 Gabarito,sans-serif}
+.letter textarea::placeholder,.letter input::placeholder{color:#6a6070;opacity:1}
+.letter :focus-visible{outline-color:#9a4b38}
+.letter [aria-invalid]{outline:2px solid #9a2f22;outline-offset:3px}
+.hint{margin-top:9px;font-size:16px;color:#5d5464}
+.letter a{text-underline-offset:3px}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.send{border:0;cursor:pointer;background:#3b3544;color:#f7f1e3;font-family:inherit}
+.send:hover{background:#2b2631}
+.send[aria-disabled]{opacity:.6;cursor:default}
+.told{flex:1 1 200px;font-weight:600;font-size:17px;color:#8c2b1f;min-height:1.5em}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Sent: the sheet folds down into the envelope, the flap closes, the seal goes on. */
+.done{display:grid;gap:14px;justify-items:start}
+.done[hidden]{display:none}
+.done h2{font-size:clamp(38px,4.6vw,64px);outline:none}
+.done p{max-width:22em;overflow-wrap:anywhere}
+.envelope{position:relative;width:min(100%,400px);aspect-ratio:400/218;margin-bottom:16px;border-radius:6px;background:linear-gradient(160deg,#efe3cd,#dccbab);box-shadow:0 30px 44px -24px rgba(8,5,12,.8)}
+.flap{position:absolute;inset:0 0 42%;background:linear-gradient(#f3e8d4,#e3d3b4);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0}
+.wax{position:absolute;left:50%;top:58%;width:54px;height:54px;margin:-27px;border-radius:47% 53% 50% 50%/52% 48% 53% 47%;background:radial-gradient(circle at 36% 30%,#a85a4c,#7a352c 70%);color:#ecc9b4;display:grid;place-items:center;box-shadow:0 4px 8px rgba(60,20,10,.4)}
+.wax .logo{width:26px}
+.post.sent .letter{position:absolute;inset:0 0 auto;transform:translateY(-20px) scale(.6,.06);opacity:0;visibility:hidden;transition:transform .55s var(--ease),opacity .25s .3s,visibility 0s .6s}
+@media(prefers-reduced-motion:no-preference){
+  .post.sent .envelope{animation:arrive .5s .25s var(--ease) both}
+  .post.sent .flap{animation:shut .45s .75s var(--ease) both}
+  .post.sent .wax{animation:seal .35s 1.15s var(--ease) both}
+  .post.sent .done>:not(.envelope){animation:arrive .5s .5s var(--ease) both}
+}
+@keyframes arrive{from{opacity:0;transform:translateY(26px)}}
+@keyframes shut{from{transform:scaleY(-.6)}}
+@keyframes seal{from{opacity:0;transform:scale(1.5)}}
+@media(prefers-reduced-motion:reduce){.letter,.post.sent .letter{transition:none}}
+.again{border:0;cursor:pointer;font-family:inherit}
+@media(max-width:420px){.picks span{padding:0 14px}.send{width:100%}}
+@media(min-width:960px){
+  main{grid-template:auto 1fr/minmax(0,1fr) minmax(0,min(600px,54vw));gap:30px clamp(36px,6vw,110px);min-height:calc(100vh - 110px)}
+  .post{grid-column:2;grid-row:1/span 2}
+  .aside{grid-column:1;grid-row:2}
+}
