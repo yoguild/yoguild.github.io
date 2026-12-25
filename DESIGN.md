@@ -26,7 +26,7 @@ For the public site only. The Hushi app has its own rules (`apps/mobile/DESIGN_S
 - A world's current pictures are the ones its live record names, which may differ from `cover.webp`.
 
 - Creators page: 10 drafts, five places, the first three editor reads free and then 200 gems for three, Build with AI 250 gems, figures from ten stories on. These are settings in the app's database, so check them there before changing a number.
-- Creators earn gems from gifts. Never say or hint that gems are money, or that payouts are coming.
+- Creators earn gems from gifts, to spend in Hushi. Cashing out is planned but not built: the page neither promises it nor says it cannot happen (owner, 2026-12-25).
 
 ## The creators page
 
