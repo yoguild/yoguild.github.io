@@ -40,6 +40,26 @@ h1{font-size:clamp(56px,8.4vw,128px);line-height:.9;letter-spacing:-.035em}
 .told{flex:1 1 200px;font-weight:600;font-size:17px;color:#8c2b1f;min-height:1.5em}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
+/* Pictures and PDFs, clipped to the letter */
+.pick{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 17px 0 13px;border:1.5px dashed #8d8290;border-radius:14px;font-weight:600;font-size:17px;cursor:pointer}
+.pick:hover{background:#ebe1cc}
+.clip{width:21px;height:21px}
+.js .add input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.js .add input:focus-visible~.files{outline:0}
+.js .add:has(input:focus-visible) .pick{outline:3px solid #9a4b38;outline-offset:3px}
+html:not(.js) .add input{display:block;margin-top:10px;max-width:100%}
+.files{display:grid;grid-template-columns:repeat(3,minmax(0,104px));gap:14px;margin-top:16px}
+.files:empty{display:none}
+.files li{position:relative;font-size:14px;line-height:1.25}
+.files .sheet{display:grid;place-items:center;height:84px;background:#fffdf7;border-radius:3px;box-shadow:0 8px 16px -8px rgba(40,25,30,.5);color:#8c2b1f;font-weight:800;font-size:19px;overflow:hidden;transform:rotate(-1.6deg)}
+.files li:nth-child(2) .sheet{transform:rotate(1.4deg)}
+.files .sheet img{width:100%;height:100%;object-fit:cover}
+.files b{display:block;margin-top:8px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files small{color:#5d5464;font-size:14px}
+.files button{position:absolute;right:-12px;top:-14px;width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.files button::before{content:"";grid-area:1/1;width:26px;height:26px;border-radius:50%;background:#3b3544}
+.files button::after{content:"\00d7";grid-area:1/1;color:#f7f1e3;font:600 20px/1 Gabarito,sans-serif}
+
 /* Sent: the sheet folds down into the envelope, the flap closes, the seal goes on. */
 .done{display:grid;gap:14px;justify-items:start}
 .done[hidden]{display:none}
