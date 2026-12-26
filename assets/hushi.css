@@ -139,6 +139,12 @@ html:not(.js) .mail{display:none}
 .board{height:20px;background:linear-gradient(rgba(255,235,205,.16),rgba(255,235,205,0) 30%),repeating-linear-gradient(91deg,rgba(0,0,0,.07) 0 3px,transparent 3px 17px,rgba(255,230,200,.04) 17px 21px),#6b4e3a;box-shadow:0 9px 0 #493427,0 34px 40px -8px rgba(8,5,12,.6)}
 
 /* 5. Play */
+/* What the app is, what Google sign-in is for, and the rule on pictures: Google's name check reads this. */
+.about-in{max-width:760px;margin-inline:auto}
+.about h2{font-size:clamp(38px,4.6vw,68px)}
+.about h3{margin-top:36px;font-size:clamp(25px,2.2vw,32px)}
+.about p{margin-top:.6em;font-size:clamp(18px,1.4vw,20px);line-height:1.55}
+.about a{text-decoration:underline;text-underline-offset:3px}
 .play{padding-top:110px;padding-bottom:120px}
 .play h2{font-size:clamp(50px,7.4vw,112px)}
 .play .btn{margin-top:32px}

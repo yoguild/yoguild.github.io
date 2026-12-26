@@ -25,6 +25,8 @@ For the public site only. The Hushi app has its own rules (`apps/mobile/DESIGN_S
 - Dying exists only in some worlds, and coming back can cost gems: never call it free.
 - A world's current pictures are the ones its live record names, which may differ from `cover.webp`.
 
+- "What Hushi AI is" (home page) tells Google and visitors what the app does, what Google sign-in is used for, and that intimate pictures of real people are not allowed. It must match the privacy policy and the terms (section 5). Google's login name check reads it, so do not remove it.
+
 - Creators page: 10 drafts, five places, the first three editor reads free and then 200 gems for three, Build with AI 250 gems, figures from ten stories on. These are settings in the app's database, so check them there before changing a number.
 - Creators earn gems from gifts, to spend in Hushi. Cashing out is planned but not built: the page neither promises it nor says it cannot happen (owner, 2026-12-25).
 
