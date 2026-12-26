@@ -88,9 +88,14 @@ html:not(.js) .mail{display:none}
 .js .die:not(.seen) h2 i{transform:none}
 .die-in{display:grid;gap:36px;margin-top:44px}
 .die .txt p{margin-top:0;font-size:clamp(21px,2.1vw,30px);font-weight:600;line-height:1.32}
-.die figure{max-width:250px;margin-left:auto;transform:rotate(3deg)}
-.die figure img{width:100%;height:auto;border-radius:20px;box-shadow:0 40px 60px -30px rgba(80,20,10,.65)}
-.die figcaption{margin-top:14px;font-weight:600}
+/* Three worlds that can kill you, fanned like the covers on yoguild.com. */
+.fan{position:relative;width:min(100% + 28px,620px);margin-inline:-14px;aspect-ratio:1.62;justify-self:center}
+.fan a{position:absolute;left:0;top:14%;width:35.5%;transform:rotate(-8deg);transition:transform .42s var(--ease)}
+.fan a:nth-child(2){left:32.25%;top:0;z-index:1;transform:none}
+.fan a:nth-child(3){left:64.5%;transform:rotate(8deg)}
+.fan img{display:block;width:100%;aspect-ratio:3/4;height:auto;object-fit:cover;border-radius:3px 6px 6px 3px;box-shadow:0 30px 44px -20px rgba(8,5,12,.75);filter:saturate(.88)}
+@media(hover:hover){.fan a:hover{transform:translateY(-10px) rotate(-8deg)}.fan a:nth-child(2):hover{transform:translateY(-10px)}.fan a:nth-child(3):hover{transform:translateY(-10px) rotate(8deg)}}
+
 
 .die .txt p+p{margin-top:.7em}
 
@@ -159,7 +164,7 @@ html:not(.js) .mail{display:none}
   .steps{grid-template-columns:repeat(3,1fr);gap:28px}
   .hero .phone{margin:0}
   .die-in{grid-template-columns:1fr 1fr;align-items:end}
-  .die figure{justify-self:end}
+  .fan{justify-self:end}
   .ads{grid-template-columns:1.5fr 1fr;align-items:end}
 }
 @media(min-width:900px){
@@ -216,8 +221,8 @@ html:not(.js) .mail{display:none}
 .walk-on .feat:not(.seen) .lift{opacity:0;transform:translateX(46%) scale(.62)}
 .walk-on .feat.flip:not(.seen) .lift{transform:translateX(-46%) scale(.62)}
 .walk-on .die{min-height:112vh;display:flex;flex-direction:column;justify-content:center;padding-top:10vh;padding-bottom:10vh}
-.walk-on .die-in{margin-top:72px;grid-template-columns:1fr 1fr}
-.walk-on .die figure{max-width:none;width:min(27vw,390px);margin-top:-26vw;position:relative;transform:rotate(4deg)}
+.walk-on .die-in{margin-top:56px;grid-template-columns:37fr 63fr}
+.walk-on .fan{width:100%;margin-top:max(-13vw,-200px)}
 .walk-on .corner{display:inline-flex;position:fixed;right:16px;top:20px;z-index:9;min-height:48px;padding:0 18px;border-radius:16px;font-size:18px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s,background-color .2s}
 .walk-on .corner.on{opacity:1;visibility:visible}
 

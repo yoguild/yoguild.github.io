@@ -22,7 +22,7 @@ For the public site only. The Hushi app has its own rules (`apps/mobile/DESIGN_S
 
 - "No ads in your browser" is only true of the web app. The Android app has a few; in a chat an ad only plays when the player chooses to watch one, so say "none will interrupt a conversation".
 - New stories start paused. "World moves on" is unlocked with gems, per story.
-- Dying exists only in some worlds, and coming back can cost gems: never call it free.
+- Dying exists only in some worlds, and coming back can cost gems: never call it free. The three worlds under "You can die" have `player_can_die` on in their live records (2026-12-26): check that before swapping one.
 - A world's current pictures are the ones its live record names, which may differ from `cover.webp`.
 
 - "What Hushi AI is" (home page) tells Google and visitors what the app does, what Google sign-in is used for, and that intimate pictures of real people are not allowed. It must match the privacy policy and the terms (section 5). Google's login name check reads it, so do not remove it.
